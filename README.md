@@ -103,3 +103,60 @@ technologies described here are planned rather than completed.
 ---
 
 *This README will be updated as the project develops.*
+
+## Initial project setup
+
+The repository is organised into three independent areas:
+
+- `frontend/src/app/` contains the Next.js App Router entry points. `components/`,
+  `hooks/`, `services/` and `types/` can be added when the UI has real modules
+  that need them; the frontend is currently intentionally blank.
+- `backend/src/server.ts` starts the Express API. `backend/src/routes/` holds
+  HTTP route definitions, and `backend/src/types/` holds TypeScript API
+  contracts. Add `backend/src/services/` when route behavior needs reusable
+  business logic; the current health check does not.
+- `machine-learning/` contains the Python environment and folders for datasets,
+  preprocessing, training, evaluation and saved models.
+
+The frontend is a blank starting point for the UI. The API currently provides
+a health check at `/api/health`. Disease detection, database integration,
+authentication, Gemini and weather functionality are not implemented yet.
+
+## Run locally
+
+Use a separate terminal for each application.
+
+### Frontend
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Backend
+
+The example local environment file is already created. If it needs to be
+restored, copy it before starting the API:
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+npm run dev
+```
+
+The health endpoint is available at [http://localhost:4000/api/health](http://localhost:4000/api/health).
+
+### Machine learning
+
+From the repository root, activate the virtual environment in PowerShell:
+
+```powershell
+.\machine-learning\.venv\Scripts\Activate.ps1
+```
+
+Python dependencies are listed in `machine-learning/requirements.txt` but have
+not been installed. TensorFlow is intentionally not installed during initial
+setup because it is a large dependency and model training is not part of this
+stage.
