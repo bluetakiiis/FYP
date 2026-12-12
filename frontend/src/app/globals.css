@@ -1,1 +1,272 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-mid: var(--primary-mid);
+  --color-primary-soft: var(--primary-soft);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-soft: var(--text-soft);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-action-disabled: var(--action-disabled);
+  --color-diagnosis-local: var(--diagnosis-local);
+  --color-diagnosis-gemini: var(--diagnosis-gemini);
+  --color-diagnosis-weather: var(--diagnosis-weather);
+  --color-gemini-soft: var(--gemini-soft);
+  --color-gemini-active: var(--gemini-active);
+  --color-weather-soft: var(--weather-soft);
+  --color-weather-active: var(--weather-active);
+  --color-weather: var(--weather);
+  --color-weather-muted: var(--weather-muted);
+  --color-weather-copy: var(--weather-copy);
+  --color-weather-tile: var(--weather-tile);
+  --color-weather-summary: var(--weather-summary);
+  --color-weather-neutral-bg: var(--weather-neutral-bg);
+  --color-weather-neutral-text: var(--weather-neutral-text);
+  --color-weather-supporting-bg: var(--weather-supporting-bg);
+  --color-weather-supporting-text: var(--weather-supporting-text);
+  --color-weather-insufficient-bg: var(--weather-insufficient-bg);
+  --color-weather-insufficient-text: var(--weather-insufficient-text);
+  --color-error: var(--error);
+  --color-error-subtle: var(--error-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-input-label: var(--input-label);
+  --color-input-placeholder: var(--input-placeholder);
+  --color-input-border: var(--input-border);
+  --color-input-focus: var(--input-focus);
+  --color-input-error: var(--input-error);
+  --color-checkbox-border: var(--checkbox-border);
+  --color-modal-backdrop: var(--modal-backdrop);
+  --color-navigation-pill: var(--navigation-pill);
+  --color-navigation-pill-border: var(--navigation-pill-border);
+  --color-navigation-active: var(--navigation-active);
+  --color-navigation-hover: var(--navigation-hover);
+  --color-navigation-account: var(--navigation-account);
+  --color-navigation-account-border: var(--navigation-account-border);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-body);
+
+  --text-h1: 49px;
+  --text-h1--line-height: 60px;
+  --text-h2: 39px;
+  --text-h2--line-height: 48px;
+  --text-h3: 31px;
+  --text-h3--line-height: 40px;
+  --text-h4: 25px;
+  --text-h4--line-height: 32px;
+  --text-h5: 20px;
+  --text-h5--line-height: 24px;
+  --text-paragraph: 16px;
+  --text-paragraph--line-height: 24px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+
+  --spacing: 4px;
+
+  --radius-16: 16px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-26: 26px;
+  --radius-28: 28px;
+  --radius-32: 32px;
+  --radius-full: 9999px;
+
+  --shadow-navigation: var(--shadow-navigation-value);
+  --shadow-account: var(--shadow-account-value);
+  --shadow-primary-button: var(--shadow-primary-button-value);
+  --shadow-result: var(--shadow-result-value);
+  --shadow-weather-card: var(--shadow-weather-card-value);
+  --shadow-modal: var(--shadow-modal-value);
+}
+
+:root {
+  color-scheme: light;
+  --font-body: var(--font-geist-sans, Arial, sans-serif);
+
+  /* PlantCheck mockup / Light */
+  --primary: #98c04a;
+  --primary-hover: #a7cc5b;
+  --primary-light: #edf2e4;
+  --primary-dark: #1a3306;
+  --primary-deep: #294b0d;
+  --primary-mid: #526c2c;
+  --primary-soft: #e5eed5;
+  --background: #faf9f4;
+  --surface: #ffffff;
+  --text: #1a3306;
+  --text-soft: #52613f;
+  --muted: #788b55;
+  --border: #e6e5dd;
+  --neutral-soft: #f3efe5;
+  --action-disabled: #c9cbbd;
+
+  --diagnosis-local: rgb(234 241 219 / 75%);
+  --diagnosis-gemini: rgb(242 245 234 / 75%);
+  --diagnosis-weather: rgb(234 242 248 / 75%);
+  --gemini-soft: rgb(237 242 228 / 65%);
+  --gemini-active: rgb(229 238 213 / 80%);
+  --weather-soft: rgb(234 242 248 / 65%);
+  --weather-active: rgb(220 235 245 / 80%);
+  --weather: #244c68;
+  --weather-muted: #58758a;
+  --weather-copy: #46657b;
+  --weather-tile: rgb(255 255 255 / 45%);
+  --weather-summary: rgb(255 255 255 / 40%);
+  --weather-neutral-bg: #f0f1e8;
+  --weather-neutral-text: #64724f;
+  --weather-supporting-bg: #edf2e4;
+  --weather-supporting-text: #526c2c;
+  --weather-insufficient-bg: #f3efe5;
+  --weather-insufficient-text: #81785f;
+
+  --error: #d33027;
+  --error-subtle: #ffece9;
+  --success: #4a9800;
+  --success-subtle: #ebf7e6;
+  --warning: #c16f00;
+  --warning-subtle: #fdf1e7;
+  --info: #1d76d2;
+  --info-subtle: #e8f2ff;
+
+  --input-label: #65734f;
+  --input-placeholder: #8a8d7d;
+  --input-border: rgb(221 224 211 / 80%);
+  --input-focus: rgb(152 192 74 / 85%);
+  --input-error: #9c4b38;
+  --checkbox-border: #e6e5dd;
+  --modal-backdrop: rgb(23 33 15 / 35%);
+  --navigation-pill: rgb(152 192 74 / 32%);
+  --navigation-pill-border: rgb(255 255 255 / 55%);
+  --navigation-active: rgb(255 255 255 / 75%);
+  --navigation-hover: rgb(255 255 255 / 35%);
+  --navigation-account: rgb(255 255 255 / 60%);
+  --navigation-account-border: rgb(255 255 255 / 80%);
+
+  --shadow-navigation-value: 0 12px 36px -18px rgb(26 51 6 / 30%);
+  --shadow-account-value: 0 8px 28px -18px rgb(26 51 6 / 45%);
+  --shadow-primary-button-value: 0 10px 24px -10px rgb(152 192 74 / 80%);
+  --shadow-result-value: 0 16px 45px -30px rgb(88 112 51 / 28%);
+  --shadow-weather-card-value: 0 8px 24px -18px rgb(36 76 104 / 40%);
+  --shadow-modal-value: 0 30px 90px -28px rgb(26 51 6 / 45%);
+
+  /* Retained for components that need theme-aware shadow colors. */
+  --shadow-color-card: rgb(26 51 6 / 24%);
+  --shadow-color-card-hover: rgb(152 192 74 / 48%);
+  --shadow-color-modal: rgb(26 51 6 / 45%);
+  --shadow-color-button-primary: rgb(152 192 74 / 80%);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  /* PlantCheck mockup / Dark */
+  --primary-hover: #a7cc5b;
+  --primary-light: #1a3306;
+  --primary-dark: #edf2e4;
+  --primary-deep: #c6d99c;
+  --primary-mid: #b7c997;
+  --primary-soft: #24311a;
+  --background: #11170d;
+  --surface: #1a2114;
+  --text: #eff2e8;
+  --text-soft: #c9d1bd;
+  --muted: #899573;
+  --border: #2d3625;
+  --neutral-soft: #302d22;
+  --action-disabled: #3a4430;
+
+  --diagnosis-local: color-mix(in srgb, var(--surface) 88%, #98c04a 12%);
+  --diagnosis-gemini: color-mix(in srgb, var(--surface) 94%, #98c04a 6%);
+  --diagnosis-weather: color-mix(in srgb, var(--surface) 88%, #479cfc 12%);
+  --gemini-soft: color-mix(in srgb, var(--surface) 90%, #98c04a 10%);
+  --gemini-active: color-mix(in srgb, var(--surface) 82%, #98c04a 18%);
+  --weather-soft: color-mix(in srgb, var(--surface) 90%, #479cfc 10%);
+  --weather-active: color-mix(in srgb, var(--surface) 82%, #479cfc 18%);
+  --weather: #b8d5e6;
+  --weather-muted: #9bbbd0;
+  --weather-copy: #c3d5df;
+  --weather-tile: rgb(255 255 255 / 5%);
+  --weather-summary: rgb(255 255 255 / 4%);
+  --weather-neutral-bg: #302d22;
+  --weather-neutral-text: #c4b994;
+  --weather-supporting-bg: #24311a;
+  --weather-supporting-text: #b7c997;
+  --weather-insufficient-bg: #302d22;
+  --weather-insufficient-text: #c4b994;
+
+  --error: #fe5c4e;
+  --error-subtle: #530c08;
+  --success: #6ebf3d;
+  --success-subtle: #183a00;
+  --warning: #ea943e;
+  --warning-subtle: #4b2800;
+  --info: #479cfc;
+  --info-subtle: #052b54;
+
+  --input-label: #a8b58d;
+  --input-placeholder: var(--muted);
+  --input-border: var(--border);
+  --input-focus: rgb(152 192 74 / 85%);
+  --input-error: var(--error);
+  --checkbox-border: var(--border);
+  --modal-backdrop: rgb(0 0 0 / 45%);
+  --navigation-pill: rgb(152 192 74 / 18%);
+  --navigation-pill-border: rgb(255 255 255 / 12%);
+  --navigation-active: rgb(255 255 255 / 9%);
+  --navigation-hover: rgb(255 255 255 / 8%);
+  --navigation-account: rgb(255 255 255 / 6%);
+  --navigation-account-border: rgb(255 255 255 / 14%);
+
+  --shadow-navigation-value: 0 12px 36px -18px rgb(0 0 0 / 40%);
+  --shadow-account-value: 0 8px 28px -18px rgb(0 0 0 / 55%);
+  --shadow-primary-button-value: 0 10px 24px -10px rgb(152 192 74 / 50%);
+  --shadow-result-value: 0 16px 45px -30px rgb(0 0 0 / 45%);
+  --shadow-weather-card-value: 0 8px 24px -18px rgb(0 0 0 / 40%);
+  --shadow-modal-value: 0 30px 90px -28px rgb(0 0 0 / 70%);
+
+  --shadow-color-card: rgb(0 0 0 / 50%);
+  --shadow-color-card-hover: rgb(152 192 74 / 32%);
+  --shadow-color-modal: rgb(0 0 0 / 70%);
+  --shadow-color-button-primary: rgb(152 192 74 / 50%);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.header-scroll-glass {
+  isolation: isolate;
+}
+
+.header-scroll-glass::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgb(250 249 244 / 52%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  content: "";
+  pointer-events: none;
+}
+
+:root.dark .header-scroll-glass::before {
+  background: rgb(17 23 13 / 62%);
+}
