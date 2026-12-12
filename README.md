@@ -4,7 +4,7 @@
 
 **BSc (Hons) Computer Science \| University of Wolverhampton**
 **Module:** 6CS007 -- Project and Professionalism
-**Project status:** Proposal stage / in development
+**Project status:** In development
 
 LeafLine is an individual final-year project exploring a
 confidence-aware web application that provides an initial indication of
@@ -121,6 +121,16 @@ The repository is organised into three independent areas:
 The frontend is a blank starting point for the UI. The API currently provides
 a health check at `/api/health`. Disease detection, database integration,
 authentication, Gemini and weather functionality are not implemented yet.
+
+## Frontend design tokens
+
+Shared styles and light and dark theme values are defined in
+`frontend/src/app/globals.css`.
+
+## Reusable frontend components
+
+Reusable UI components live in `frontend/src/components/`. They are building
+blocks and have not yet been assembled into application pages.
 
 ## Run locally
 
