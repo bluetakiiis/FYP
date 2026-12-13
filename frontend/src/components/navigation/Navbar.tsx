@@ -146,6 +146,7 @@ export function Navbar({
                 />
                 <Link
                   href={diagnosisHref}
+                  aria-label={diagnosisLabel}
                   className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary-dark px-4 py-3 text-[10px] font-bold text-background shadow-md transition hover:bg-primary-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:gap-2 sm:px-5 sm:text-xs"
                 >
                   <NavbarIcon name="plus" />

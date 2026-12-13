@@ -8,33 +8,38 @@ export interface FooterLink {
 export interface FooterProps {
   links?: FooterLink[];
   tagline?: string;
-  copyright?: string;
+  disclaimer?: string;
   className?: string;
 }
 
 export function Footer({
   links = [],
   tagline,
-  copyright,
+  disclaimer,
   className = "",
 }: FooterProps) {
   return (
     <footer
       className={[
-        "border-t border-border bg-background text-muted",
+        "border-t border-border bg-background/85 text-muted",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <p className="font-semibold text-text">LeafLine</p>
-            {tagline && <p className="text-sm">{tagline}</p>}
-          </div>
-          {copyright && <p className="mt-1 text-xs">{copyright}</p>}
-        </div>
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>
+          <span className="font-semibold text-text">LeafLine</span>
+          {tagline && (
+            <>
+              <span aria-hidden="true" className="mx-2 text-primary">
+                ·
+              </span>
+              {tagline}
+            </>
+          )}
+        </p>
+        {disclaimer && <p>{disclaimer}</p>}
         {links.length > 0 && (
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-4">
             {links.map((link) => (

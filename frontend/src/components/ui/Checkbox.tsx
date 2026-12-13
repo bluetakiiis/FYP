@@ -41,7 +41,7 @@ export function Checkbox({
               .join(" ") || undefined}
             className={[
               "peer absolute inset-0 size-full appearance-none rounded-md border bg-surface transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background checked:border-primary checked:bg-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-checkbox-border",
-              error ? "border-input-error outline outline-1 outline-input-error" : "border-checkbox-border",
+              error ? "border-input-error outline outline-input-error" : "border-checkbox-border",
             ].join(" ")}
           />
           <svg

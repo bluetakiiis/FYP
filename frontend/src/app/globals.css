@@ -19,6 +19,9 @@
   --color-diagnosis-local: var(--diagnosis-local);
   --color-diagnosis-gemini: var(--diagnosis-gemini);
   --color-diagnosis-weather: var(--diagnosis-weather);
+  --color-feature-number: var(--feature-number);
+  --color-feature-number-hover: var(--feature-number-hover);
+  --color-feature-number-text: var(--feature-number-text);
   --color-gemini-soft: var(--gemini-soft);
   --color-gemini-active: var(--gemini-active);
   --color-weather-soft: var(--weather-soft);
@@ -116,6 +119,9 @@
   --diagnosis-local: rgb(234 241 219 / 75%);
   --diagnosis-gemini: rgb(242 245 234 / 75%);
   --diagnosis-weather: rgb(234 242 248 / 75%);
+  --feature-number: #eaf1db;
+  --feature-number-hover: #ddebc4;
+  --feature-number-text: #55752d;
   --gemini-soft: rgb(237 242 228 / 65%);
   --gemini-active: rgb(229 238 213 / 80%);
   --weather-soft: rgb(234 242 248 / 65%);
@@ -191,6 +197,9 @@
   --diagnosis-local: color-mix(in srgb, var(--surface) 88%, #98c04a 12%);
   --diagnosis-gemini: color-mix(in srgb, var(--surface) 94%, #98c04a 6%);
   --diagnosis-weather: color-mix(in srgb, var(--surface) 88%, #479cfc 12%);
+  --feature-number: var(--diagnosis-local);
+  --feature-number-hover: color-mix(in srgb, var(--surface) 82%, #98c04a 18%);
+  --feature-number-text: var(--primary-mid);
   --gemini-soft: color-mix(in srgb, var(--surface) 90%, #98c04a 10%);
   --gemini-active: color-mix(in srgb, var(--surface) 82%, #98c04a 18%);
   --weather-soft: color-mix(in srgb, var(--surface) 90%, #479cfc 10%);
@@ -248,6 +257,13 @@ body {
   background-color: var(--background);
   color: var(--text);
   font-family: var(--font-body);
+}
+
+.hero-leaf-art {
+  background-image: url("/leaf.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .header-scroll-glass {

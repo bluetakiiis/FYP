@@ -8,8 +8,9 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "",
-  description: "",
+  title: "LeafLine",
+  description:
+    "An initial, privacy-conscious indication of possible plant disease from a leaf image.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
