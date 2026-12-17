@@ -23,7 +23,7 @@ export function InformationModal({
         {children}
       </div>
       <div className="mt-6 flex justify-end">
-        <Button size="sm" onClick={onClose}>
+        <Button variant="dark" size="sm" onClick={onClose}>
           {closeText}
         </Button>
       </div>

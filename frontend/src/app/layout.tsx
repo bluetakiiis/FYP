@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { UserProfileProvider } from "@/context/UserProfileContext";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={geist.variable}>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <UserProfileProvider>{children}</UserProfileProvider>
+      </body>
     </html>
   );
 }

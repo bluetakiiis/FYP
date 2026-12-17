@@ -5,12 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NavigationItem } from "./NavigationItem";
+import { Avatar } from "@/components/ui/Avatar";
+import { useUserProfile } from "@/context/UserProfileContext";
 
 function NavbarIcon({ name }: { name: "history" | "tutorial" | "profile" | "plus" }) {
   return (
     <svg
       aria-hidden="true"
-      className="size-[18px] shrink-0"
+      className="size-4.5 shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -44,7 +46,9 @@ function NavbarIcon({ name }: { name: "history" | "tutorial" | "profile" | "plus
 
 export function Navbar() {
   const pathname = usePathname();
+  const { profile } = useUserProfile();
   const [scrolled, setScrolled] = useState(false);
+  const accountIsActive = pathname.startsWith("/account");
   const scrollClasses = scrolled
     ? "header-scroll-glass border-b border-transparent"
     : "border-b border-transparent bg-transparent";
@@ -115,14 +119,16 @@ export function Navbar() {
           <Link
             href="/account"
             aria-label="Open account"
-            aria-current={pathname === "/account" ? "page" : undefined}
+            aria-current={accountIsActive ? "page" : undefined}
             className={`flex size-12 items-center justify-center overflow-hidden rounded-full border border-navigation-account-border bg-navigation-account text-text shadow-account backdrop-blur-xl transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-              pathname === "/account"
-                ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
-                : ""
+              accountIsActive ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""
             }`}
           >
-            <NavbarIcon name="profile" />
+            <Avatar
+              name={profile?.name}
+              src={profile?.photo || undefined}
+              size={48}
+            />
           </Link>
         </div>
       </div>

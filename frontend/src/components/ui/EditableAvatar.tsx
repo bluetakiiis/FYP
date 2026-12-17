@@ -6,12 +6,14 @@ import { IconButton } from "./IconButton";
 
 export interface EditableAvatarProps
   extends Omit<AvatarProps, "size"> {
+  size?: AvatarProps["size"];
   onFileSelect: (file: File) => void;
 }
 
 export function EditableAvatar({
   name,
   src,
+  size = 112,
   className = "",
   onFileSelect,
 }: EditableAvatarProps) {
@@ -28,6 +30,10 @@ export function EditableAvatar({
       setError("Choose an image file.");
       return;
     }
+    if (file.size > 2 * 1024 * 1024) {
+      setError("Choose an image smaller than 2 MB.");
+      return;
+    }
 
     setError("");
     onFileSelect(file);
@@ -36,7 +42,7 @@ export function EditableAvatar({
   return (
     <div className={`grid justify-items-center gap-2 ${className}`}>
       <div className="relative">
-        <Avatar name={name} src={src} size={112} />
+        <Avatar name={name} src={src} size={size} />
         <IconButton
           label="Change profile picture"
           variant="outline"

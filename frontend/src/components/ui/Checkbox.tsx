@@ -1,3 +1,4 @@
+
 import { useId, type InputHTMLAttributes, type ReactNode } from "react";
 
 export interface CheckboxProps
@@ -35,7 +36,7 @@ export function Checkbox({
           inputProps.disabled ? "cursor-not-allowed" : "cursor-pointer"
         }`}
       >
-        <span className="relative mt-0.5 size-6 shrink-0">
+        <span className="relative mt-0.5 size-[18px] shrink-0">
           <input
             {...inputProps}
             id={inputId}
@@ -48,7 +49,7 @@ export function Checkbox({
           />
           <svg
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-auto size-4 text-primary-dark opacity-0 transition-opacity peer-checked:opacity-100"
+            className="pointer-events-none absolute inset-0 m-auto size-3 text-primary-dark opacity-0 transition-opacity peer-checked:opacity-100"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -61,11 +62,13 @@ export function Checkbox({
         </span>
         <span>{label}</span>
       </label>
+
       {description && (
         <p id={descriptionId} className="pl-8 text-xs text-muted">
           {description}
         </p>
       )}
+
       {error && (
         <p id={errorId} role="alert" className="pl-8 text-xs text-input-error">
           {error}

@@ -1,5 +1,6 @@
 export type ButtonVariant =
   | "primary"
+  | "primary-mid"
   | "secondary"
   | "dark"
   | "destructive"
@@ -16,6 +17,8 @@ export const buttonBaseClasses =
 export const buttonVariantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-primary-dark shadow-primary-button hover:bg-primary-hover active:brightness-95",
+  "primary-mid":
+    "bg-primary-mid text-surface hover:bg-primary-deep active:brightness-95",
   secondary:
     "bg-primary-light text-primary-dark hover:bg-primary-soft active:brightness-95",
   dark: "bg-primary-dark text-surface hover:brightness-110 active:brightness-95",

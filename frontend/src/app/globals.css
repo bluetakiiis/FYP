@@ -99,7 +99,7 @@
   color-scheme: light;
   --font-body: var(--font-geist-sans, Arial, sans-serif);
 
-  /* PlantCheck mockup / Light */
+  /* Light theme */
   --primary: #98c04a;
   --primary-hover: #a7cc5b;
   --primary-light: #edf2e4;
@@ -178,7 +178,7 @@
 :root.dark {
   color-scheme: dark;
 
-  /* PlantCheck mockup / Dark */
+  /* Dark theme */
   --primary-hover: #a7cc5b;
   --primary-light: #1a3306;
   --primary-dark: #edf2e4;
@@ -278,4 +278,11 @@ body {
 
 :root.dark .header-scroll-glass::before {
   background: rgb(17 23 13 / 62%);
+}
+
+
+/* Use the shared LeafLine password toggle instead of the browser's extra reveal control. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
 }
