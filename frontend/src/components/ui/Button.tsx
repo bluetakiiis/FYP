@@ -32,16 +32,8 @@ export function Button({
     disabled && !loading
       ? "disabled:border-transparent disabled:bg-action-disabled disabled:text-primary-dark disabled:shadow-none disabled:opacity-40"
       : "";
-  const classes = [
-    buttonBaseClasses,
-    buttonVariantClasses[variant],
-    buttonSizeClasses[size],
-    disabledClasses,
-    loading ? "disabled:opacity-100" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const loadingClasses = loading ? "disabled:opacity-100" : "";
+  const classes = `${buttonBaseClasses} ${buttonVariantClasses[variant]} ${buttonSizeClasses[size]} ${disabledClasses} ${loadingClasses} ${className}`;
 
   return (
     <button

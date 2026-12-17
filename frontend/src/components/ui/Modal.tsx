@@ -4,7 +4,6 @@ import {
   useEffect,
   useId,
   useRef,
-  type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
   type SyntheticEvent,
@@ -24,7 +23,7 @@ const widthClasses = {
   sm: "max-w-md",
   md: "max-w-xl",
   lg: "max-w-3xl",
-} as const;
+};
 
 export function Modal({
   open,
@@ -40,22 +39,15 @@ export function Modal({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog || dialog.open === open) return;
 
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (open) dialog.showModal();
+    else dialog.close();
   }, [open]);
 
   const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
     event.preventDefault();
     onClose();
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      onClose();
-    }
   };
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
@@ -68,15 +60,11 @@ export function Modal({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={handleCancel}
-      onKeyDown={handleKeyDown}
       onClick={handleClick}
       className="fixed inset-0 m-0 hidden h-dvh w-screen max-h-none max-w-none overflow-y-auto border-0 bg-transparent p-4 text-text backdrop:bg-modal-backdrop focus:outline-none open:flex"
     >
       <div
-        className={[
-          "m-auto max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-32 border border-border bg-surface shadow-modal",
-          widthClasses[width],
-        ].join(" ")}
+        className={`m-auto max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-32 border border-border bg-surface shadow-modal ${widthClasses[width]}`}
       >
         <header className="flex items-start justify-between gap-4 border-b border-border p-5 sm:p-6">
           <div>

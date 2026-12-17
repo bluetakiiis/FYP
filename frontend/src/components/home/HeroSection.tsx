@@ -5,7 +5,11 @@ export function HeroSection() {
     <section className="relative isolate py-8 lg:py-12">
       <div
         aria-hidden="true"
-        className="hero-leaf-art pointer-events-none absolute left-1/2 top-0 hidden h-full w-screen -translate-x-1/2 md:block"
+        className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-screen -translate-x-1/2 bg-center bg-no-repeat md:block"
+        style={{
+          backgroundImage: "url('/leaf.svg')",
+          backgroundSize: "100% 100%",
+        }}
       />
 
       <div className="relative z-10 mx-auto max-w-162.5 text-center">

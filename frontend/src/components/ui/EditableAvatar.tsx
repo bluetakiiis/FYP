@@ -34,7 +34,7 @@ export function EditableAvatar({
   };
 
   return (
-    <div className={["grid justify-items-center gap-2", className].join(" ")}>
+    <div className={`grid justify-items-center gap-2 ${className}`}>
       <div className="relative">
         <Avatar name={name} src={src} size={112} />
         <IconButton

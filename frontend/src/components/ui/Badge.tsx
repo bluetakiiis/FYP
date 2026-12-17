@@ -44,14 +44,7 @@ export function Badge({
   return (
     <span
       {...props}
-      className={[
-        "inline-flex w-fit items-center gap-1.5 rounded-full font-semibold",
-        variantClasses[variant],
-        sizeClasses,
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`inline-flex w-fit items-center gap-1.5 rounded-full font-semibold ${variantClasses[variant]} ${sizeClasses} ${className}`}
     />
   );
 }

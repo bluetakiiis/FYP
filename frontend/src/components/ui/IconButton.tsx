@@ -24,15 +24,7 @@ export function IconButton({
   children,
   ...props
 }: IconButtonProps) {
-  const classes = [
-    buttonBaseClasses,
-    buttonVariantClasses[variant],
-    iconButtonSizeClasses[size],
-    "shrink-0 p-0 disabled:opacity-40 disabled:shadow-none",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const classes = `${buttonBaseClasses} ${buttonVariantClasses[variant]} ${iconButtonSizeClasses[size]} shrink-0 p-0 disabled:opacity-40 disabled:shadow-none ${className}`;
 
   return (
     <button

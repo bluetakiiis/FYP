@@ -108,9 +108,9 @@ technologies described here are planned rather than completed.
 
 The repository is organised into three independent areas:
 
-- `frontend/src/app/` contains the Next.js App Router entry points. `components/`,
-  `hooks/`, `services/` and `types/` can be added when the UI has real modules
-  that need them; the frontend is currently intentionally blank.
+- `frontend/src/app/` contains the Next.js App Router entry points and landing
+  page. `frontend/src/components/` contains its page sections and reusable UI.
+  Hooks, services and types can be added when the app needs them.
 - `backend/src/server.ts` starts the Express API. `backend/src/routes/` holds
   HTTP route definitions, and `backend/src/types/` holds TypeScript API
   contracts. Add `backend/src/services/` when route behavior needs reusable
@@ -118,9 +118,10 @@ The repository is organised into three independent areas:
 - `machine-learning/` contains the Python environment and folders for datasets,
   preprocessing, training, evaluation and saved models.
 
-The frontend is a blank starting point for the UI. The API currently provides
-a health check at `/api/health`. Disease detection, database integration,
-authentication, Gemini and weather functionality are not implemented yet.
+The frontend currently contains a landing page. The API provides a health
+check at `/api/health`, but it is not connected to the frontend yet. Disease
+detection, database integration, authentication, Gemini and weather
+functionality are not implemented in the web app.
 
 ## Frontend design tokens
 
@@ -129,8 +130,9 @@ Shared styles and light and dark theme values are defined in
 
 ## Reusable frontend components
 
-Reusable UI components live in `frontend/src/components/`. They are building
-blocks and have not yet been assembled into application pages.
+Reusable UI components live in `frontend/src/components/ui/`. The home and
+navigation components are used by the existing landing page. Other application
+pages have not been added yet.
 
 ## Run locally
 

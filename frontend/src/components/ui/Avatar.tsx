@@ -10,13 +10,12 @@ export interface AvatarProps {
 }
 
 function getInitials(name?: string) {
-  return (name ?? "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
+  if (!name) return "";
+
+  const words = name.trim().split(/\s+/);
+  const firstInitial = words[0] ? words[0].charAt(0) : "";
+  const secondInitial = words[1] ? words[1].charAt(0) : "";
+  return `${firstInitial}${secondInitial}`.toUpperCase();
 }
 
 export function Avatar({
@@ -26,24 +25,15 @@ export function Avatar({
   className = "",
 }: AvatarProps) {
   const initials = getInitials(name);
-  const sizeClass =
-    size === 112
-      ? "size-28 text-3xl"
-      : size === 96
-        ? "size-24 text-2xl"
-        : "size-12 text-sm";
+  let sizeClass = "size-12 text-sm";
+  if (size === 96) sizeClass = "size-24 text-2xl";
+  if (size === 112) sizeClass = "size-28 text-3xl";
 
   return (
     <span
       role="img"
       aria-label={name ? `Avatar for ${name}` : "Guest profile"}
-      className={[
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary font-semibold text-primary-dark shadow-account",
-        sizeClass,
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary font-semibold text-primary-dark shadow-account ${sizeClass} ${className}`}
     >
       {src ? (
         <Image

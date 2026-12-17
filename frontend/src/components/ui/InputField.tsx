@@ -46,15 +46,14 @@ export function InputField({
   const inputId = id ?? generatedId;
   const descriptionId = description ? `${inputId}-description` : undefined;
   const messageId = message ? `${inputId}-message` : undefined;
-  const describedBy = [
-    ariaDescribedBy,
-    descriptionId,
-    messageId,
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const inputType =
-    type === "password" && passwordVisible ? "text" : type;
+  let describedBy = ariaDescribedBy ? ariaDescribedBy.trim() : "";
+  if (descriptionId) {
+    describedBy += `${describedBy ? " " : ""}${descriptionId}`;
+  }
+  if (messageId) {
+    describedBy += `${describedBy ? " " : ""}${messageId}`;
+  }
+  const inputType = type === "password" && passwordVisible ? "text" : type;
 
   return (
     <div className="grid gap-2">
@@ -83,16 +82,9 @@ export function InputField({
           type={inputType}
           aria-invalid={status === "error" || undefined}
           aria-describedby={describedBy || undefined}
-          className={[
-            "w-full rounded-2xl bg-surface/75 px-4 py-3 text-sm text-text outline-none ring-1 ring-inset ring-input-border transition placeholder:text-input-placeholder focus-visible:ring-2 focus-visible:ring-input-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:ring-0",
-            status
-              ? statusInputClasses[status]
-              : "",
-            showPasswordToggle && type === "password" ? "pr-16" : "",
-            className,
-          ]
-            .filter(Boolean)
-            .join(" ")}
+          className={`w-full rounded-2xl bg-surface/75 px-4 py-3 text-sm text-text outline-none ring-1 ring-inset ring-input-border transition placeholder:text-input-placeholder focus-visible:ring-2 focus-visible:ring-input-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:ring-0 ${
+            status ? statusInputClasses[status] : ""
+          } ${showPasswordToggle && type === "password" ? "pr-16" : ""} ${className}`}
         />
         {showPasswordToggle && type === "password" && (
           <button
@@ -111,10 +103,7 @@ export function InputField({
         <p
           id={messageId}
           role={status === "error" ? "alert" : "status"}
-          className={[
-            "text-xs",
-            status ? statusTextClasses[status] : "text-muted",
-          ].join(" ")}
+          className={`text-xs ${status ? statusTextClasses[status] : "text-muted"}`}
         >
           {message}
         </p>

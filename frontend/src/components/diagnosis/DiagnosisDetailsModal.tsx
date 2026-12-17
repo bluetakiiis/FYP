@@ -3,6 +3,20 @@ import { Card } from "@/components/ui/Card";
 import { Modal } from "@/components/ui/Modal";
 import { ResultPagination } from "./ResultPagination";
 
+interface SecondOpinionDetails {
+  finding: string;
+  summary: string;
+  assessment?: string;
+}
+
+interface WeatherDetails {
+  status: "neutral" | "supporting" | "insufficient";
+  summary: string;
+  temperature?: string;
+  humidity?: string;
+  rainfall?: string;
+}
+
 export interface DiagnosisDetails {
   plant: string;
   finding: string;
@@ -10,18 +24,8 @@ export interface DiagnosisDetails {
   diagnosedAt?: string;
   summary: string;
   visualSigns?: string[];
-  secondOpinion?: {
-    finding: string;
-    summary: string;
-    assessment?: string;
-  };
-  weather?: {
-    status: "neutral" | "supporting" | "insufficient";
-    summary: string;
-    temperature?: string;
-    humidity?: string;
-    rainfall?: string;
-  };
+  secondOpinion?: SecondOpinionDetails;
+  weather?: WeatherDetails;
 }
 
 export interface DiagnosisDetailsModalProps {
@@ -47,7 +51,9 @@ export function DiagnosisDetailsModal({
   totalResults = 1,
   onResultChange,
 }: DiagnosisDetailsModalProps) {
-  const confidence = Math.min(Math.max(diagnosis.confidence, 0), 100);
+  let confidence = diagnosis.confidence;
+  if (confidence < 0) confidence = 0;
+  if (confidence > 100) confidence = 100;
 
   return (
     <Modal

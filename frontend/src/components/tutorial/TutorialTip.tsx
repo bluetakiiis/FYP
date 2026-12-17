@@ -17,12 +17,7 @@ export function TutorialTip({
 }: TutorialTipProps) {
   return (
     <article
-      className={[
-        "flex flex-col gap-3 rounded-26 border border-border/70 bg-surface/85 p-5 text-center shadow-result backdrop-blur-xl sm:items-center sm:p-6",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`flex flex-col gap-3 rounded-26 border border-border/70 bg-surface/85 p-5 text-center shadow-result backdrop-blur-xl sm:items-center sm:p-6 ${className}`}
     >
       {icon && (
         <span className="inline-flex size-10 items-center justify-center self-center rounded-full bg-primary-light text-primary-dark">

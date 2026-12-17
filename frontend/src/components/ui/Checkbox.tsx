@@ -20,15 +20,20 @@ export function Checkbox({
   const inputId = id ?? generatedId;
   const descriptionId = description ? `${inputId}-description` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
+  let describedBy = "";
+
+  if (descriptionId) describedBy = descriptionId;
+  if (errorId) {
+    describedBy = describedBy ? `${describedBy} ${errorId}` : errorId;
+  }
 
   return (
-    <div className={["grid gap-1", className].filter(Boolean).join(" ")}>
+    <div className={`grid gap-1 ${className}`}>
       <label
         htmlFor={inputId}
-        className={[
-          "inline-flex w-fit items-start gap-2 text-sm text-text",
-          inputProps.disabled ? "cursor-not-allowed" : "cursor-pointer",
-        ].join(" ")}
+        className={`inline-flex w-fit items-start gap-2 text-sm text-text ${
+          inputProps.disabled ? "cursor-not-allowed" : "cursor-pointer"
+        }`}
       >
         <span className="relative mt-0.5 size-6 shrink-0">
           <input
@@ -36,13 +41,10 @@ export function Checkbox({
             id={inputId}
             type="checkbox"
             aria-invalid={Boolean(error) || undefined}
-            aria-describedby={[descriptionId, errorId]
-              .filter(Boolean)
-              .join(" ") || undefined}
-            className={[
-              "peer absolute inset-0 size-full appearance-none rounded-md border bg-surface transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background checked:border-primary checked:bg-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-checkbox-border",
-              error ? "border-input-error outline outline-input-error" : "border-checkbox-border",
-            ].join(" ")}
+            aria-describedby={describedBy || undefined}
+            className={`peer absolute inset-0 size-full appearance-none rounded-md border bg-surface transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background checked:border-primary checked:bg-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-checkbox-border ${
+              error ? "border-input-error outline outline-input-error" : "border-checkbox-border"
+            }`}
           />
           <svg
             aria-hidden="true"

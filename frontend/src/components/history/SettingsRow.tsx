@@ -17,12 +17,7 @@ export function SettingsRow({
 }: SettingsRowProps) {
   return (
     <div
-      className={[
-        "flex flex-col gap-3 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`flex flex-col gap-3 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between ${className}`}
     >
       <div className="flex min-w-0 items-start gap-3">
         {icon && (

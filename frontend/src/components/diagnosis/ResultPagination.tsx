@@ -15,7 +15,9 @@ export function ResultPagination({
 }: ResultPaginationProps) {
   if (total < 1) return null;
 
-  const safeIndex = Math.min(Math.max(currentIndex, 0), total - 1);
+  let safeIndex = currentIndex;
+  if (safeIndex < 0) safeIndex = 0;
+  if (safeIndex > total - 1) safeIndex = total - 1;
 
   return (
     <nav

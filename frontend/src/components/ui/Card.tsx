@@ -21,34 +21,20 @@ export function Card({
     gemini: "border-transparent bg-diagnosis-gemini text-text shadow-result",
     weather:
       "border-transparent bg-diagnosis-weather text-weather shadow-weather-card",
-  } as const;
+  };
   const descriptionClasses =
     variant === "weather" ? "text-weather-copy" : "text-muted";
+  const titleColor = variant === "weather" ? "text-weather" : "";
 
   return (
     <section
       {...props}
-      className={[
-        "rounded-26 border p-5 backdrop-blur-xl sm:p-6",
-        variantClasses[variant],
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`rounded-26 border p-5 backdrop-blur-xl sm:p-6 ${variantClasses[variant]} ${className}`}
     >
       {(title || description) && (
         <header className="mb-4">
           {title && (
-            <h2
-              className={[
-                "text-lg font-semibold",
-                variant === "weather" ? "text-weather" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              {title}
-            </h2>
+            <h2 className={`text-lg font-semibold ${titleColor}`}>{title}</h2>
           )}
           {description && (
             <p className={`mt-1 text-sm leading-relaxed ${descriptionClasses}`}>
