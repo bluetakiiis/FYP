@@ -1,30 +1,27 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { EditableAvatar } from "@/components/ui/EditableAvatar";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { InputField } from "@/components/ui/InputField";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
-import { useRouter } from "next/navigation";
 import { useUserProfile } from "@/context/UserProfileContext";
-
 
 export default function AccountProfile() {
   const { profile, updateProfile, logOut } = useUserProfile();
-  const [nameInput, setNameInput] = useState(profile?.name || "");
+  const [nameInput, setNameInput] = useState<string | null>(null);
   const [showLogoutConfirmation, setShowLogoutConfirmation] = useState(false);
   const router = useRouter();
 
   const name = profile?.name || "Guest";
-
-  useEffect(() => {
-    setNameInput(profile?.name || "");
-  }, [profile?.name]);
+  const displayName = nameInput ?? profile?.name ?? "";
 
   function selectAvatar(file: File) {
     const reader = new FileReader();
+
     reader.onload = () => {
       updateProfile({
         name: profile?.name || name,
@@ -32,13 +29,14 @@ export default function AccountProfile() {
         photo: reader.result as string,
       });
     };
+
     reader.readAsDataURL(file);
   }
 
   function saveName(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const updatedName = nameInput.trim();
+    const updatedName = displayName.trim();
     if (!updatedName) return;
 
     updateProfile({
@@ -46,7 +44,8 @@ export default function AccountProfile() {
       email: profile?.email || "",
       photo: profile?.photo || "",
     });
-    setNameInput(updatedName);
+
+    setNameInput(null);
   }
 
   return (
@@ -78,7 +77,9 @@ export default function AccountProfile() {
 
           <div className="min-w-0">
             <h2 className="text-2xl font-bold text-text">{name}</h2>
-            <p className="mt-1 text-sm text-muted">{profile?.email || "Email not connected"}</p>
+            <p className="mt-1 text-sm text-muted">
+              {profile?.email || "Email not connected"}
+            </p>
 
             <form
               onSubmit={saveName}
@@ -90,12 +91,13 @@ export default function AccountProfile() {
                   label="Display name"
                   name="displayName"
                   autoComplete="name"
-                  value={nameInput}
+                  value={displayName}
                   onChange={(event) => setNameInput(event.currentTarget.value)}
                   className="rounded-16! bg-surface! py-2!"
                   required
                 />
               </div>
+
               <button
                 type="submit"
                 className="min-h-10 shrink-0 rounded-full bg-primary-mid px-4 text-sm font-semibold text-surface transition hover:bg-primary-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -135,6 +137,7 @@ export default function AccountProfile() {
               You can sign in again whenever you&apos;re ready.
             </p>
           </div>
+
           <button
             type="button"
             onClick={() => setShowLogoutConfirmation(true)}

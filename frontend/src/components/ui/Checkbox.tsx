@@ -36,7 +36,7 @@ export function Checkbox({
           inputProps.disabled ? "cursor-not-allowed" : "cursor-pointer"
         }`}
       >
-        <span className="relative mt-0.5 size-[18px] shrink-0">
+        <span className="relative mt-0.5 size-4.5 shrink-0">
           <input
             {...inputProps}
             id={inputId}
