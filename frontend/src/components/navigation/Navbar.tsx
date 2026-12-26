@@ -117,18 +117,21 @@ export function Navbar() {
 
         <div className="col-start-2 row-start-1 flex items-center justify-self-end gap-2 sm:col-start-3">
           <Link
-            href="/account"
-            aria-label="Open account"
+            href={profile ? "/account" : "/account/auth"}
+            aria-label={profile ? "Open account" : "Sign in"}
             aria-current={accountIsActive ? "page" : undefined}
-            className={`flex size-12 items-center justify-center overflow-hidden rounded-full border border-navigation-account-border bg-navigation-account text-text shadow-account backdrop-blur-xl transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-              accountIsActive ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""
-            }`}
+            className="flex items-center gap-2 text-sm font-semibold text-text transition hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <Avatar
-              name={profile?.name}
-              src={profile?.photo || undefined}
-              size={48}
-            />
+            <span className={`flex size-12 items-center justify-center overflow-hidden rounded-full border border-navigation-account-border bg-navigation-account shadow-account backdrop-blur-xl ${
+              accountIsActive ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""
+            }`}>
+              <Avatar
+                name={profile?.name}
+                src={profile?.photo || undefined}
+                size={48}
+              />
+            </span>
+            {!profile && <span>Sign in</span>}
           </Link>
         </div>
       </div>
