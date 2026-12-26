@@ -26,7 +26,7 @@ export default function AccountSettings() {
           href="/account"
           className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-text"
         >
-          <span aria-hidden="true">←</span>
+          <span aria-hidden="true" className="text-2xl leading-none">‹</span>
           Back to profile
         </Link>
 

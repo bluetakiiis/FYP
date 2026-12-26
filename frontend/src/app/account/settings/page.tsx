@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import AccountSettings from "@/components/account/AccountSettings";
 
-export default function ChangePasswordPage() {
-  redirect("/account/auth");
+export default function AccountSettingsPage() {
+  return <AccountSettings />;
 }
