@@ -8,7 +8,11 @@ import { NavigationItem } from "./NavigationItem";
 import { Avatar } from "@/components/ui/Avatar";
 import { useUserProfile } from "@/context/UserProfileContext";
 
-function NavbarIcon({ name }: { name: "history" | "tutorial" | "profile" | "plus" }) {
+function NavbarIcon({
+  name,
+}: {
+  name: "history" | "tutorial" | "about" | "profile" | "plus";
+}) {
   return (
     <svg
       aria-hidden="true"
@@ -20,6 +24,13 @@ function NavbarIcon({ name }: { name: "history" | "tutorial" | "profile" | "plus
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {name === "about" && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5" />
+          <path d="M12 8h.01" />
+        </>
+      )}
       {name === "history" && (
         <>
           <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" />
@@ -93,15 +104,24 @@ export function Navbar() {
               label="Tutorial"
               icon={<NavbarIcon name="tutorial" />}
             />
+
             <NavigationItem
               href="/history"
               label="History"
               icon={<NavbarIcon name="history" />}
             />
+
+            <NavigationItem
+              href="/about"
+              label="About"
+              icon={<NavbarIcon name="about" />}
+            />
+
             <span
               aria-hidden="true"
               className="mx-0.5 h-7 w-px shrink-0 bg-primary-dark/15 sm:mx-1"
             />
+
             <Link
               href="/upload"
               aria-label="New diagnosis"
@@ -122,9 +142,13 @@ export function Navbar() {
             aria-current={accountIsActive ? "page" : undefined}
             className="flex items-center gap-2 text-sm font-semibold text-text transition hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <span className={`flex size-12 items-center justify-center overflow-hidden rounded-full border border-navigation-account-border bg-navigation-account shadow-account backdrop-blur-xl ${
-              accountIsActive ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""
-            }`}>
+            <span
+              className={`flex size-12 items-center justify-center overflow-hidden rounded-full border border-navigation-account-border bg-navigation-account shadow-account backdrop-blur-xl ${
+                accountIsActive
+                  ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
+                  : ""
+              }`}
+            >
               <Avatar
                 name={profile?.name}
                 src={profile?.photo || undefined}
