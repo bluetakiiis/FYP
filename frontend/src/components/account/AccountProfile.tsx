@@ -16,18 +16,16 @@ export default function AccountProfile() {
   const [showLogoutConfirmation, setShowLogoutConfirmation] = useState(false);
   const router = useRouter();
 
-  const name = profile?.name || "Guest";
+  const name = profile?.name ?? "";
   const displayName = nameInput ?? profile?.name ?? "";
 
   function selectAvatar(file: File) {
+    if (!profile) return;
+
     const reader = new FileReader();
 
     reader.onload = () => {
-      updateProfile({
-        name: profile?.name || name,
-        email: profile?.email || "",
-        photo: reader.result as string,
-      });
+      updateProfile({ ...profile, photo: reader.result as string });
     };
 
     reader.readAsDataURL(file);
@@ -37,13 +35,9 @@ export default function AccountProfile() {
     event.preventDefault();
 
     const updatedName = displayName.trim();
-    if (!updatedName) return;
+    if (!profile || !updatedName) return;
 
-    updateProfile({
-      name: updatedName,
-      email: profile?.email || "",
-      photo: profile?.photo || "",
-    });
+    updateProfile({ ...profile, name: updatedName });
 
     setNameInput(null);
   }
@@ -77,9 +71,9 @@ export default function AccountProfile() {
 
           <div className="min-w-0">
             <h2 className="text-2xl font-bold text-text">{name}</h2>
-            <p className="mt-1 text-sm text-muted">
-              {profile?.email || "Email not connected"}
-            </p>
+            {profile?.email && (
+              <p className="mt-1 text-sm text-muted">{profile.email}</p>
+            )}
 
             <form
               onSubmit={saveName}
