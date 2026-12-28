@@ -280,8 +280,6 @@ body {
   background: rgb(17 23 13 / 62%);
 }
 
-
-/* Use the shared LeafLine password toggle instead of the browser's extra reveal control. */
 input::-ms-reveal,
 input::-ms-clear {
   display: none;
