@@ -1,5 +1,10 @@
 import AccountSettings from "@/components/account/AccountSettings";
+import { AccountAccessGuard } from "@/components/account/AccountAccessGuard";
 
 export default function AccountSettingsPage() {
-  return <AccountSettings />;
+  return (
+    <AccountAccessGuard>
+      <AccountSettings />
+    </AccountAccessGuard>
+  );
 }

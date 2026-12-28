@@ -1,5 +1,10 @@
 import ChangePassword from "@/components/account/ChangePassword";
+import { AccountAccessGuard } from "@/components/account/AccountAccessGuard";
 
 export default function ChangePasswordPage() {
-  return <ChangePassword />;
+  return (
+    <AccountAccessGuard>
+      <ChangePassword />
+    </AccountAccessGuard>
+  );
 }
